@@ -976,8 +976,7 @@ def AddDockerTag(args):
   except api_exceptions.HttpNotFoundError:
     ar_requests.CreateDockerTag(client, messages, tag, docker_version)
   else:
-    ar_requests.DeleteTag(client, messages, tag.GetTagName())
-    ar_requests.CreateDockerTag(client, messages, tag, docker_version)
+    ar_requests.PatchTag(client, messages, tag, docker_version)
 
   log.status.Print("Added tag [{}] to image [{}].".format(
       tag.GetDockerString(), args.DOCKER_IMAGE))

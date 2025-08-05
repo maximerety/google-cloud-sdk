@@ -91,6 +91,17 @@ def DeleteTag(client, messages, tag):
         "Failed to delete tag {}: {}".format(tag, err))
 
 
+# Patch(self, request, global_params=None):
+def PatchTag(client, messages, docker_tag, docker_version):
+  """Patches a tag to associate it with the given docker version."""
+  tag = messages.Tag(
+    name=docker_tag.GetTagName(), version=docker_version.GetVersionName())
+  patch_tag_req = messages.ArtifactregistryProjectsLocationsRepositoriesPackagesTagsPatchRequest(
+      name=docker_tag.GetTagName(), tag=tag)
+  return client.projects_locations_repositories_packages_tags.Patch(
+      patch_tag_req)
+
+
 def CreateDockerTag(client, messages, docker_tag, docker_version):
   """Creates a tag associated with the given docker version."""
   tag = messages.Tag(
